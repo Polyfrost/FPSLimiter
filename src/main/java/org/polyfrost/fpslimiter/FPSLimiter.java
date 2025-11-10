@@ -12,9 +12,12 @@ import net.minecraft.client.audio.SoundManager;
 import org.lwjgl.opengl.Display;
 import org.polyfrost.fpslimiter.config.FPSLimiterConfig;
 import org.polyfrost.fpslimiter.mixin.SoundHandlerAccessor;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import dev.deftu.omnicore.api.client.commands.OmniClientCommands;
 import org.polyfrost.oneconfig.api.event.v1.EventManager;
 import org.polyfrost.oneconfig.api.event.v1.events.TickEvent;
 import org.polyfrost.oneconfig.api.event.v1.invoke.impl.Subscribe;
+import org.polyfrost.oneconfig.api.ui.v1.Notifications;
 
 //#if FORGE-LIKE
 @Mod(modid = FPSLimiter.ID, name = FPSLimiter.NAME, version = FPSLimiter.VERSION)
@@ -68,5 +71,29 @@ public class FPSLimiter
     ) {
         config = new FPSLimiterConfig();
         EventManager.INSTANCE.register(this);
+
+        ((MinecraftHook) Minecraft.getMinecraft()).fpsLimiter$loaded();
+
+        OmniClientCommands.register(
+                OmniClientCommands.literal("fps")
+                        .then(OmniClientCommands.argument("amount", IntegerArgumentType.integer())
+                                .executes(c -> {
+                                    int amount = IntegerArgumentType.getInteger(c, "amount");
+                                    if (amount < 0) {
+                                        Notifications.enqueue(Notifications.Type.Info, "Custom FPS Limiter", "You cannot set your framerate to a negative number.");
+                                        return 0;
+                                    } else if (amount == config.customFpsLimit) {
+                                        Notifications.enqueue(Notifications.Type.Info, "Custom FPS Limiter", "Custom framerate is already set to this value.");
+                                        return 0;
+                                    }
+                                    config.customFpsLimit = amount;
+                                    config.save();
+                                    String message = amount == 0 ? "Custom framerate was reset." : "Custom framerate set to " + amount + ".";
+                                    Notifications.enqueue(Notifications.Type.Info, "Custom FPS Limiter", message);
+                                    return 0;
+                                })
+                        )
+        );
     }
+
 }
