@@ -14,41 +14,41 @@ public class FPSLimiterConfig extends Config {
     }
 
     @Switch(
-            title = "Use Custom FPS Limit"
+            title = "fpslimiter.config.use-fps-limit"
     )
     public boolean useFpsLimit = false;
 
     // Number Inputs straight up dont work
     @Number(
-            title = "Custom FPS Limit",
+            title = "fpslimiter.config.custom-fps-limit",
             min = 5, max = Integer.MAX_VALUE
     )
     public int customFpsLimit = 120;
 
     @Switch(
-            title = "Use Max Main Menu FPS Limit"
+            title = "fpslimiter.config.use-max-main-menu-fps-limit"
     )
     public boolean useMaxMainMenuFpsLimit = false;
 
     @Slider(
-            title = "Max Main Menu FPS Limit",
+            title = "fpslimiter.config.max-main-menu-fps-limit",
             min = 5f, max = 255f, step = 5f
     )
     public int maxMainMenuFpsLimit = 30;
 
     @Switch(
-            title = "Use Unfocused FPS Limit"
+            title = "fpslimiter.config.use-unfocused-fps-limit"
     )
     public boolean useUnfocusedFpsLimit = false;
 
     @Slider(
-            title = "Unfocused FPS Limit",
+            title = "fpslimiter.config.unfocused-fps-limit",
             min = 5f, max = 255f, step = 5f
     )
     public int unfocusedFpsLimit = 60;
 
     @Slider(
-            title = "Unfocused Sounds",
+            title = "fpslimiter.config.unfocused-sounds",
             min = 0f, max = 1f, step = 0.05f
     )
     public float unfocusedSounds = 1f;
