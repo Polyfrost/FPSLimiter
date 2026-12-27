@@ -1,0 +1,9 @@
+{
+  "fpslimiter.config.use-fps-limit": "カスタムFPS上限を使う",
+  "fpslimiter.config.custom-fps-limit": "カスタムFPS上限",
+  "fpslimiter.config.use-max-main-menu-fps-limit": "メインメニューのFPS上限を使う",
+  "fpslimiter.config.max-main-menu-fps-limit": "メインメニューのFPS上限",
+  "fpslimiter.config.use-unfocused-fps-limit": "非フォーカス時のFPS上限を使う",
+  "fpslimiter.config.unfocused-fps-limit": "非フォーカス時のFPS上限",
+  "fpslimiter.config.unfocused-sounds": "非フォーカス時の音量"
+}

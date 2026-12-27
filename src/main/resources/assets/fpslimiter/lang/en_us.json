@@ -1,0 +1,9 @@
+{
+  "fpslimiter.config.use-fps-limit": "Use Custom FPS Limit",
+  "fpslimiter.config.custom-fps-limit": "Custom FPS Limit",
+  "fpslimiter.config.use-max-main-menu-fps-limit": "Use Max Main Menu FPS Limit",
+  "fpslimiter.config.max-main-menu-fps-limit": "Max Main Menu FPS Limit",
+  "fpslimiter.config.use-unfocused-fps-limit": "Use Unfocused FPS Limit",
+  "fpslimiter.config.unfocused-fps-limit": "Unfocused FPS Limit",
+  "fpslimiter.config.unfocused-sounds": "Unfocused Sounds"
+}
